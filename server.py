@@ -189,12 +189,29 @@ def call_zoe(messages: list) -> dict:
             "hebrew_hint": "צריך להוסיף מפתח API בקובץ .env כדי שזואי תוכל לדבר",
             "corrected_model_sentence": "",
         }
-    resp = client.messages.create(
-        model=MODEL,
-        max_tokens=400,
-        system=ZOE_SYSTEM_PROMPT,
-        messages=messages,
-    )
+    try:
+        resp = client.messages.create(
+            model=MODEL,
+            max_tokens=400,
+            system=ZOE_SYSTEM_PROMPT,
+            messages=messages,
+        )
+    except anthropic.AuthenticationError:
+        app.logger.exception("Claude rejected the API key")
+        return {
+            "error": "auth",
+            "reply_en": "Oh no, I can't talk right now. A grown-up needs to fix my key.",
+            "hebrew_hint": "מפתח ה-API של זואי לא עובד בשרת. צריך להחליף אותו בהגדרות השרת (ANTHROPIC_API_KEY)",
+            "corrected_model_sentence": "",
+        }
+    except anthropic.APIError:
+        app.logger.exception("Claude API call failed")
+        return {
+            "error": "api",
+            "reply_en": "Sorry, I'm having a little trouble. Let's try again in a minute!",
+            "hebrew_hint": "יש תקלה זמנית בחיבור לזואי. נסי שוב בעוד דקה",
+            "corrected_model_sentence": "",
+        }
     text_blocks = [b.text for b in resp.content if getattr(b, "type", None) == "text"]
     raw = "".join(text_blocks).strip()
     # Be defensive: strip accidental code fences if the model adds them.
@@ -358,7 +375,16 @@ def api_parent_clear_events():
 
 @app.route("/health")
 def health():
-    return jsonify({"ok": True, "api_key_configured": client is not None})
+    data = {"ok": True, "api_key_configured": client is not None}
+    if request.args.get("check") and client is not None:
+        # free call: confirms the key works and the model exists, no tokens used
+        try:
+            client.models.retrieve(MODEL)
+            data.update(api_ok=True, api_error="")
+        except Exception as exc:  # report the kind of failure only, never the key
+            status = getattr(exc, "status_code", "")
+            data.update(api_ok=False, api_error=f"{type(exc).__name__} {status}".strip())
+    return jsonify(data)
 
 
 if __name__ == "__main__":
