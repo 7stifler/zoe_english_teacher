@@ -1,45 +1,68 @@
 /* ============================================================
    Teacher Zoe - design tokens
-   Palette pulled directly from Zoe's own portrait (amber backdrop,
-   espresso hair, ivory sweater, warm terracotta blush) so the whole
-   site reads as one crafted world around her, not a generic kids-app
-   template.
+   Warm palette pulled from Zoe's portrait (ivory sweater, espresso
+   hair, amber light, terracotta blush, gold earrings), refined for
+   WCAG AA. Soft "clay" surfaces: rounded, layered soft shadows.
    ============================================================ */
 :root {
-  --ink: #3B2A22;           /* espresso - primary text, from her hair */
-  --ink-soft: #8A7460;      /* warm taupe - secondary text */
-  --canvas: #FFF9F0;        /* ivory - from her sweater */
-  --card: #FFFFFF;
-  --card-border: #F1E3C8;   /* hairline warm border, keeps white cards off the ivory canvas */
+  /* text */
+  --ink: #3B2A22;            /* espresso - primary text */
+  --ink-soft: #6E5A49;       /* warm taupe - secondary text (AA on canvas + surface) */
 
-  --amber: #F5A623;         /* signature - from the portrait backdrop */
+  /* surfaces */
+  --canvas: #FFF9F0;         /* page background (ivory) */
+  --surface: #FFFFFF;        /* cards */
+  --surface-warm: #FFFCF6;   /* inset panels */
+  --border: #F0E1C4;         /* hairline warm border */
+
+  /* brand */
+  --amber: #F5A623;
   --amber-deep: #C97F1D;
-  --amber-soft: #FCE7BC;    /* tint for icon chips / badges */
-
-  --teal: #1B6B67;          /* primary action color - mic, CTAs */
+  --amber-soft: #FCE7BC;
+  --teal: #1B6B67;           /* primary action */
   --teal-deep: #124E4B;
   --teal-soft: #DCEFEC;
-
-  --terracotta: #E8795A;    /* encouragement / streaks / warmth, from her blush */
+  --terracotta: #E8795A;
   --terracotta-soft: #FBE3DA;
+  --gold-line: #C89B3C;
 
-  --gold-line: #C89B3C;     /* fine metallic accent, from her earrings */
+  /* meaning */
+  --success: #23704A;
+  --success-soft: #E1F3E8;
+  --danger: #A83F25;
+  --danger-soft: #FBE3DA;
+  --focus: #1B6B67;
 
-  /* legacy aliases kept so older markup/inline-styles keep working */
+  /* type */
+  --font-display: "Fredoka", "Rubik", sans-serif;
+  --font-body: "Rubik", "Segoe UI", Arial, sans-serif;
+
+  /* shape + space */
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 28px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+
+  /* depth (clay: soft double shadows) */
+  --shadow-sm: 0 1px 2px rgba(59, 42, 34, 0.06), 0 2px 6px rgba(59, 42, 34, 0.06);
+  --shadow: 0 2px 4px rgba(59, 42, 34, 0.05), 0 10px 24px rgba(197, 138, 43, 0.13);
+  --shadow-lift: 0 4px 10px rgba(59, 42, 34, 0.08), 0 18px 38px rgba(197, 138, 43, 0.20);
+
+  /* shell */
+  --nav-h: 68px;
+  --sidebar-w: 264px;
+
+  /* legacy aliases - older markup and inline styles still use these */
+  --card: var(--surface);
+  --card-border: var(--border);
   --brown-text: var(--ink);
   --brown-soft: var(--ink-soft);
   --cream: var(--canvas);
-  --cream-card: var(--card);
+  --cream-card: var(--surface);
   --gold: var(--amber);
   --gold-deep: var(--amber-deep);
   --coral: var(--terracotta);
-
-  --font-display: "Suez One", "Rubik", sans-serif;
-  --font-body: "Rubik", "Segoe UI", Arial, sans-serif;
-
-  --shadow-sm: 0 2px 6px rgba(59, 42, 34, 0.08);
-  --shadow: 0 3px 8px rgba(59, 42, 34, 0.06), 0 10px 24px rgba(197, 138, 43, 0.14);
-  --shadow-lift: 0 6px 14px rgba(59, 42, 34, 0.10), 0 16px 34px rgba(197, 138, 43, 0.18);
 }
 
 * { box-sizing: border-box; }
@@ -71,7 +94,7 @@ body::after { width: 320px; height: 320px; background: rgba(27, 107, 103, 0.16);
 
 h1, h2, .quiz-prompt, .finish-title, #finish-title {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: 0.2px;
 }
 
@@ -252,13 +275,14 @@ header.top-bar .zoe-avatar { width: 64px; height: 64px; }
 .stat-tile .stat-label { font-size: 0.72rem; color: var(--ink-soft); margin-top: 2px; }
 
 .card {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: 20px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 18px 20px;
-  margin-bottom: 16px;
+  padding: var(--space-4) var(--space-4);
+  margin-bottom: var(--space-4);
 }
+@media (min-width: 768px) { .card { padding: var(--space-5); } }
 
 .section-label {
   font-size: 0.78rem;
@@ -282,7 +306,7 @@ header.top-bar .zoe-avatar { width: 64px; height: 64px; }
   font-size: 0.82rem;
   box-shadow: var(--shadow-sm);
 }
-.stat-pill b { font-family: var(--font-display); font-weight: 400; font-size: 0.95rem; }
+.stat-pill b { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; }
 
 /* ---------------- Home hub: 3 path-bubbles in a triangle, Duolingo-pebble style ---------------- */
 .hub {
@@ -374,7 +398,7 @@ header.top-bar .zoe-avatar { width: 64px; height: 64px; }
 
 .hub-label {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
   font-size: 1.12rem;
   text-align: center;
 }
@@ -404,10 +428,10 @@ header.top-bar .zoe-avatar { width: 64px; height: 64px; }
 /* Visible keyboard focus everywhere interactive */
 a:focus-visible,
 button:focus-visible,
-.quiz-choice:focus-visible,
-.category-chip:focus-visible {
-  outline: 3px solid var(--teal);
-  outline-offset: 2px;
+[tabindex]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
 }
 
 .module-grid {
@@ -460,7 +484,7 @@ button:focus-visible,
 .module-icon.vocab { background: var(--amber-soft); }
 .module-icon.reading { background: var(--teal-soft); }
 
-.module-card h2 { margin: 0 0 2px; font-size: 1.08rem; font-family: var(--font-display); font-weight: 400; }
+.module-card h2 { margin: 0 0 2px; font-size: 1.08rem; font-family: var(--font-display); font-weight: 600; }
 .module-card p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
 
 .badge-new {
@@ -477,23 +501,27 @@ button:focus-visible,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
+  min-height: 48px;
   border: none;
   border-radius: 999px;
   padding: 12px 24px;
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
+  color: var(--ink);
   cursor: pointer;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background 0.15s ease-out;
 }
 .btn:active { transform: translateY(1px); box-shadow: none; }
 
 .btn-primary { background: var(--teal); color: white; box-shadow: 0 4px 0 var(--teal-deep), var(--shadow-sm); }
 .btn-primary:active { background: var(--teal); transform: translateY(3px); box-shadow: 0 1px 0 var(--teal-deep); }
 
-.btn-secondary { background: var(--amber-soft); color: var(--ink); border: 1px solid #EAD6A0; }
+.btn-secondary { background: var(--amber-soft); color: var(--ink); border: 1.5px solid #EAD6A0; box-shadow: 0 3px 0 #EAD6A0; }
+.btn-secondary:hover { background: #FBDFA6; }
+.btn-primary:hover { background: #1E7772; }
 
 a.back-link {
   display: inline-block;
@@ -638,11 +666,14 @@ a.back-link {
 }
 
 .category-chip {
-  border: 1.5px solid var(--card-border);
-  background: var(--card);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
   border-radius: 999px;
-  padding: 8px 14px;
-  font-size: 0.88rem;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-family: var(--font-body);
+  color: var(--ink);
+  font-size: 0.95rem;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -793,9 +824,11 @@ a.back-link {
 
 .mode-toggle button {
   flex: 1;
-  border: 1.5px solid var(--card-border);
-  background: var(--card);
-  border-radius: 14px;
+  min-height: 48px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
   padding: 10px;
   font-family: var(--font-body);
   font-weight: 600;
@@ -827,10 +860,13 @@ a.back-link {
 }
 
 .quiz-choice {
-  border: 1.5px solid var(--card-border);
-  background: var(--card);
-  border-radius: 14px;
-  padding: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  min-height: 56px;
+  padding: 14px 16px;
+  color: var(--ink);
+  box-shadow: 0 2px 0 var(--border);
   font-family: var(--font-body);
   font-size: 1rem;
   cursor: pointer;
@@ -839,8 +875,9 @@ a.back-link {
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.quiz-choice.correct { background: #E3F3E7; border-color: #4CAF7D; }
-.quiz-choice.wrong { background: var(--terracotta-soft); border-color: var(--terracotta); }
+.quiz-choice:hover:not([disabled]) { border-color: var(--amber); }
+.quiz-choice.correct { background: var(--success-soft); border-color: #4CAF7D; color: var(--success); font-weight: 600; }
+.quiz-choice.wrong { background: var(--danger-soft); border-color: var(--terracotta); color: var(--danger); }
 .quiz-choice[disabled] { cursor: default; }
 
 .streak-badge {
@@ -870,7 +907,7 @@ a.back-link {
 .exam-banner:active { transform: scale(0.98); }
 .exam-banner-icon { font-size: 2.2rem; }
 .exam-banner-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-.exam-banner-text b { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; }
+.exam-banner-text b { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
 .exam-banner-text small { color: var(--ink-soft); font-size: 0.8rem; }
 .exam-banner-go { font-size: 1.6rem; color: var(--terracotta); font-weight: 700; }
 /* ------------------------------------------------------------
@@ -909,7 +946,7 @@ a.back-link {
 .exam-extra .btn[disabled] { opacity: 0.55; cursor: default; }
 
 /* lesson */
-.lesson-head h2 { margin: 4px 0 12px; font-family: var(--font-display); font-weight: 400; }
+.lesson-head h2 { margin: 4px 0 12px; font-family: var(--font-display); font-weight: 600; }
 .lesson-head .exam-unit-en { text-align: right; }
 .lesson-rule { line-height: 1.9; font-size: 1rem; }
 .lesson-rule b { color: var(--teal-deep); }
@@ -1049,7 +1086,7 @@ a.back-link {
 .mock-card b { font-size: 0.8rem; color: var(--terracotta); }
 .mock-card.done b { color: #2E8B57; }
 .lesson-block { padding: 16px 18px; }
-.lesson-h { margin: 0 0 8px; font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; color: var(--teal-deep); }
+.lesson-h { margin: 0 0 8px; font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; color: var(--teal-deep); }
 .lesson-block .lesson-rule + .table-wrap, .lesson-block .table-wrap + .lesson-rule { margin-top: 10px; }
 .table-wrap { overflow-x: auto; margin: 6px 0; }
 .lesson-steps { margin: 8px 0 0; padding-inline-start: 22px; line-height: 1.8; }
@@ -1061,3 +1098,8 @@ a.back-link {
 .mistake-right { color: #2E8B57; font-weight: 700; }
 .mistake-note { font-size: 0.85rem; color: var(--ink-soft); }
 .lesson-block .example-row:first-of-type { border-top: none; }
+
+/* ---------------- Reduced motion (global) ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
