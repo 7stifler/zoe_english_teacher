@@ -69,7 +69,15 @@
         circle.appendChild(starsSpan);
       }
       if (unlocked) {
+        circle.setAttribute("role", "button");
+        circle.setAttribute("tabindex", "0");
+        circle.setAttribute("aria-label", p.title);
         circle.addEventListener("click", () => openPassage(p));
+        circle.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPassage(p); }
+        });
+      } else {
+        circle.setAttribute("aria-disabled", "true");
       }
 
       const label = document.createElement("div");
