@@ -24,9 +24,16 @@
     <span class="points-pill" id="points-pill" style="margin-inline-start:auto;">⭐ 0</span>
   </header>
 
+  <div class="speaking-layout">
+  <aside class="zoe-panel" aria-hidden="true">
+    <img src="img/zoe.webp" alt="" width="1024" height="1024">
+    <div class="zoe-panel-name">Teacher Zoe</div>
+    <div class="zoe-panel-status"><span class="zoe-panel-idle">מחכה לך 😊</span><span class="zoe-panel-talking" id="zoe-speaking-ind">Zoe מדברת…</span></div>
+  </aside>
+  <div class="speaking-main">
   <div class="card" id="picker-card">
     <p style="margin:0 0 10px;font-weight:600;">על מה תרצי לדבר היום?</p>
-    <div class="category-picker" id="category-picker">
+    <div class="category-picker topic-grid" id="category-picker">
       <span class="status-line">טוען נושאים...</span>
     </div>
   </div>
@@ -48,6 +55,8 @@
     <p>הדפדפן הזה לא תומך בזיהוי דיבור 🙁</p>
     <p style="color:var(--brown-soft);font-size:0.9rem;">נסי לפתוח את האתר ב-Google Chrome.</p>
   </div>
+  </div>
+</div>
 </div>
 
 <script src="js/shell.js"></script>

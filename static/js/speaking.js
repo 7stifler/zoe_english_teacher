@@ -92,8 +92,10 @@
       categoryPicker.innerHTML = "";
       data.categories.forEach(cat => {
         const chip = document.createElement("button");
-        chip.className = "category-chip";
-        chip.textContent = `${cat.icon} ${cat.titleHe}`;
+        chip.className = "topic-card";
+        chip.innerHTML = `<span class="topic-icon" aria-hidden="true"></span><span class="topic-name"></span>`;
+        chip.querySelector(".topic-icon").textContent = cat.icon;
+        chip.querySelector(".topic-name").textContent = cat.titleHe;
         chip.addEventListener("click", () => startSession(cat));
         categoryPicker.appendChild(chip);
       });
