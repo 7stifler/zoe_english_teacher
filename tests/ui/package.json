@@ -1,0 +1,11 @@
+{
+  "name": "teacher-zoe-ui-tests",
+  "private": true,
+  "description": "UI tests for Teacher Zoe: drive installed Microsoft Edge with playwright-core against the local server (python server.py, port 5050).",
+  "scripts": {
+    "test": "node run.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

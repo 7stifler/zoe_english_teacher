@@ -14,6 +14,29 @@ python server.py
 Open http://localhost:5050 in **Chrome** (the speaking module needs
 Chrome's speech recognition support).
 
+## UI tests
+
+Browser tests for every page at phone, tablet, laptop and wide-screen sizes
+(layout, overflow, navigation, contrast, keyboard access). They drive the
+installed Microsoft Edge through `playwright-core`, so no browser download is
+needed.
+
+```bash
+python server.py            # in one terminal (port 5050)
+cd tests/ui
+npm install                 # first time only
+npm test                    # all tests
+npm test vocab.test.js      # one file
+```
+
+Screenshots land in `tests/ui/shots/` (git-ignored). The tests stub
+`/api/track` and `/api/parent/report` reads where needed, so they never add
+rows to the parent report, and they never call the Claude chat endpoints or
+text-to-speech.
+
+Avatars: the source images live in `assets-src/avatars/`; rebuild the WebP
+files in `static/img/` with `python scripts/build_avatars.py`.
+
 ## Deploy to Render
 
 1. Push this folder to a GitHub repo (see commands below).
@@ -22,6 +45,10 @@ Chrome's speech recognition support).
 3. When prompted, paste your `ANTHROPIC_API_KEY` as an environment variable
    (Render asks for it because `render.yaml` marks it `sync: false` — it's
    never stored in the repo).
+   Also add `SITE_PASSWORD`: with it set, the site shows a login page first
+   (one login per device, kept for 180 days). Leave it empty and the site is
+   open to anyone who has the link — and every chat with Zoe is billed to your
+   API key.
 4. Deploy. Render gives you a public URL (e.g. `teacher-zoe.onrender.com`)
    reachable from any device.
 

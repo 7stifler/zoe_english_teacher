@@ -6,28 +6,34 @@
 <title>תרגול דיבור עם Zoe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body data-page="speaking">
 <div class="wrap">
-  <a class="back-link" href="index.html">‹ חזרה</a>
 
-  <header class="top-bar">
+  <header class="page-head">
     <span class="zoe-avatar-wrap">
-      <img class="zoe-avatar" src="img/zoe-avatar.png" alt="Teacher Zoe" width="78" height="78">
+      <img class="zoe-avatar" src="img/zoe-face.webp" alt="Teacher Zoe" width="78" height="78">
       <span class="zoe-wave" aria-hidden="true"><i></i><i></i><i></i></span>
     </span>
     <div>
-      <h1 style="font-size:1.15rem;">תרגול דיבור</h1>
+      <h1>תרגול דיבור</h1>
       <p id="turn-counter">בואי נדבר קצת אנגלית!</p>
     </div>
     <span class="points-pill" id="points-pill" style="margin-inline-start:auto;">⭐ 0</span>
   </header>
 
+  <div class="speaking-layout">
+  <aside class="zoe-panel" aria-hidden="true">
+    <img src="img/zoe.webp" alt="" width="1024" height="1024">
+    <div class="zoe-panel-name">Teacher Zoe</div>
+    <div class="zoe-panel-status"><span class="zoe-panel-idle">מחכה לך 😊</span><span class="zoe-panel-talking" id="zoe-speaking-ind">Zoe מדברת…</span></div>
+  </aside>
+  <div class="speaking-main">
   <div class="card" id="picker-card">
     <p style="margin:0 0 10px;font-weight:600;">על מה תרצי לדבר היום?</p>
-    <div class="category-picker" id="category-picker">
+    <div class="category-picker topic-grid" id="category-picker">
       <span class="status-line">טוען נושאים...</span>
     </div>
   </div>
@@ -49,8 +55,11 @@
     <p>הדפדפן הזה לא תומך בזיהוי דיבור 🙁</p>
     <p style="color:var(--brown-soft);font-size:0.9rem;">נסי לפתוח את האתר ב-Google Chrome.</p>
   </div>
+  </div>
+</div>
 </div>
 
+<script src="js/shell.js"></script>
 <script src="js/tts-en.js"></script>
 <script src="js/track.js"></script>
 <script src="js/progress.js"></script>

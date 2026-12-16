@@ -46,7 +46,7 @@
 
   // ---------- Chat rendering ----------
   function avatarHtml(who) {
-    const src = who === "zoe" ? "img/zoe-avatar.png" : "img/daniel-avatar.png";
+    const src = who === "zoe" ? "img/zoe-face.webp" : "img/student-face.webp";
     const fallback = who === "zoe" ? "🧑‍🏫" : "🙂";
     return `<span class="msg-avatar msg-avatar-${who}">${fallback}<img src="${src}" alt="" onerror="this.style.display='none'"></span>`;
   }
@@ -92,8 +92,10 @@
       categoryPicker.innerHTML = "";
       data.categories.forEach(cat => {
         const chip = document.createElement("button");
-        chip.className = "category-chip";
-        chip.textContent = `${cat.icon} ${cat.titleHe}`;
+        chip.className = "topic-card";
+        chip.innerHTML = `<span class="topic-icon" aria-hidden="true"></span><span class="topic-name"></span>`;
+        chip.querySelector(".topic-icon").textContent = cat.icon;
+        chip.querySelector(".topic-name").textContent = cat.titleHe;
         chip.addEventListener("click", () => startSession(cat));
         categoryPicker.appendChild(chip);
       });

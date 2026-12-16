@@ -6,32 +6,31 @@
 <title>אוצר מילים - Teacher Zoe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body data-page="vocab">
 <div class="wrap">
-  <a class="back-link" href="index.html">‹ חזרה</a>
-  <header class="top-bar">
+  <header class="page-head">
     <span class="zoe-avatar-wrap">
-      <img class="zoe-avatar" src="img/zoe-avatar.png" alt="Teacher Zoe" width="78" height="78">
+      <img class="zoe-avatar" src="img/zoe-face.webp" alt="Teacher Zoe" width="78" height="78">
       <span class="zoe-wave" aria-hidden="true"><i></i><i></i><i></i></span>
     </span>
     <div>
-      <h1 style="font-size:1.15rem;">אוצר מילים</h1>
+      <h1>אוצר מילים</h1>
       <p>למדי, ואז שחקי כדי לצבור נקודות</p>
     </div>
     <span class="points-pill" id="points-pill" style="margin-inline-start:auto;">⭐ 0</span>
   </header>
 
-  <div class="mode-toggle" id="mode-toggle">
+  <div class="mode-toggle" id="mode-toggle" role="group" aria-label="מצב">
     <button id="mode-study-btn" class="active">📖 למידה</button>
     <button id="mode-game-btn">🎮 משחק נקודות</button>
   </div>
 
   <div class="card" id="picker-card">
     <p style="margin:0 0 10px;font-weight:600;">בחרי נושא:</p>
-    <div class="category-picker" id="category-picker">
+    <div class="category-picker topic-grid" id="category-picker">
       <span class="status-line">טוען נושאים...</span>
     </div>
   </div>
@@ -71,6 +70,7 @@
   </div>
 </div>
 
+<script src="js/shell.js"></script>
 <script src="js/tts-en.js"></script>
 <script src="js/track.js"></script>
 <script src="js/progress.js"></script>
