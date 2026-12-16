@@ -1103,3 +1103,134 @@ a.back-link {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ============================================================
+   Shell: page head, bottom tab bar (< 1024px), right sidebar (>= 1024px)
+   ============================================================ */
+.app { position: relative; z-index: 1; }
+.app-main { min-width: 0; }
+
+header.page-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0 var(--space-4);
+}
+header.page-head > div { min-width: 0; flex: 1; }
+header.page-head h1 { font-size: 1.45rem; line-height: 1.2; margin: 0; }
+header.page-head p { margin: 2px 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+header.page-head .zoe-avatar { width: 56px; height: 56px; }
+header.page-head .points-pill { margin-inline-start: auto; }
+
+/* --- bottom tab bar --- */
+.tab-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-around;
+  gap: var(--space-1);
+  padding: 6px var(--space-2) calc(6px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-top: 1.5px solid var(--border);
+  box-shadow: 0 -6px 20px rgba(59, 42, 34, 0.07);
+}
+.tab-bar .nav-link {
+  flex: 1;
+  max-width: 120px;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.tab-bar .nav-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  transition: background 0.15s ease-out;
+}
+.tab-bar .nav-link[aria-current="page"] { color: var(--teal-deep); }
+.tab-bar .nav-link[aria-current="page"] .nav-icon { background: var(--teal-soft); }
+.wrap { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + var(--space-5)); }
+
+/* --- sidebar (hidden on small screens) --- */
+.side-nav { display: none; }
+
+@media (min-width: 1024px) {
+  .tab-bar { display: none; }
+  .wrap { padding-bottom: var(--space-7); }
+  .app {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    min-height: 100vh;
+  }
+  .side-nav {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5) var(--space-4);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    border-inline-end: 1.5px solid var(--border);
+  }
+  .side-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-2);
+    border-bottom: 1.5px solid var(--border);
+    text-decoration: none;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.2rem;
+  }
+  .side-brand img {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: var(--shadow), 0 0 0 2px var(--amber);
+  }
+  .side-links { display: flex; flex-direction: column; gap: var(--space-1); }
+  .side-nav .nav-link,
+  .side-nav .parent-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 48px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.02rem;
+    transition: background 0.15s ease-out, color 0.15s ease-out;
+  }
+  .side-nav .nav-link:hover,
+  .side-nav .parent-link:hover { background: var(--amber-soft); }
+  .side-nav .nav-link[aria-current="page"] { background: var(--teal); color: #fff; box-shadow: 0 3px 0 var(--teal-deep); }
+  .side-nav .nav-icon { display: grid; place-items: center; }
+  .side-nav .parent-link { margin-top: auto; color: var(--ink-soft); font-size: 0.92rem; }
+
+  .app-main .wrap { max-width: 1040px; padding-inline: var(--space-6); padding-top: var(--space-5); }
+  header.page-head .zoe-avatar-wrap { display: none; }
+  header.page-head h1 { font-size: 1.85rem; }
+}
