@@ -679,7 +679,8 @@ a.back-link {
 .exam-progress-bar i { display: block; height: 100%; background: var(--teal); border-radius: 999px; transition: width 0.3s ease; }
 
 .exam-units { display: grid; grid-template-columns: 1fr; gap: 0; }
-@media (min-width: 640px) { .exam-units { grid-template-columns: 1fr 1fr; column-gap: 14px; } }
+@media (min-width: 768px) { .exam-units { grid-template-columns: 1fr 1fr; column-gap: 16px; } }
+@media (min-width: 1280px) { .exam-units { grid-template-columns: repeat(3, 1fr); } }
 .exam-unit { padding: 14px 16px; }
 .exam-unit.done { border-color: #BFE3D4; }
 .exam-unit-head { display: flex; align-items: center; gap: 10px; }
@@ -820,9 +821,11 @@ a.back-link {
 /* --- v2: practice sets, mock cards, richer lessons --- */
 .exam-unit-count { font-family: var(--font-display); color: var(--teal-deep); font-size: 0.95rem; }
 .lesson-btn { width: 100%; margin-top: 12px; padding: 10px; font-size: 0.95rem; }
-.set-chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+.set-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+@media (min-width: 768px) { .set-chips { grid-template-columns: repeat(5, 1fr); gap: 6px; } }
 .set-chip {
-  border: 1.5px solid var(--card-border); background: #fff; border-radius: 12px; padding: 7px 2px;
+  border: 1.5px solid var(--card-border); background: #fff; border-radius: 12px; padding: 7px 2px; min-height: 52px;
+  justify-content: center; transition: border-color 0.15s ease;
   font-family: var(--font-body); color: var(--ink); cursor: pointer;
   display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.78rem; font-weight: 600;
 }
@@ -1206,7 +1209,7 @@ header.page-head .points-pill { margin-inline-start: auto; }
 #quiz-card, #quiz-finish-card { max-width: 760px; margin-inline: auto; }
 
 /* ---------- Reading ---------- */
-#passage-view, #quiz-view, #finish-view { max-width: 720px; margin-inline: auto; }
+[data-page="reading"] :is(#passage-view, #quiz-view, #finish-view) { max-width: 720px; margin-inline: auto; }
 .passage-head {
   display: flex;
   flex-wrap: wrap;
@@ -1219,3 +1222,9 @@ header.page-head .points-pill { margin-inline-start: auto; }
 .station-label { hyphens: none; overflow-wrap: normal; }
 .station-circle[role="button"] { transition: transform 0.15s ease; }
 .station-circle[role="button"]:hover { transform: scale(1.06); }
+
+/* ---------- Exam ---------- */
+[data-page="exam"] :is(#lesson-view, #quiz-view, #finish-view) { max-width: 760px; margin-inline: auto; }
+.exam-unit { display: flex; flex-direction: column; }
+.exam-unit .set-chips { margin-top: auto; padding-top: 10px; }
+.set-chip:hover { border-color: var(--amber); }
