@@ -1228,3 +1228,36 @@ header.page-head .points-pill { margin-inline-start: auto; }
 .exam-unit { display: flex; flex-direction: column; }
 .exam-unit .set-chips { margin-top: auto; padding-top: 10px; }
 .set-chip:hover { border-color: var(--amber); }
+
+/* ---------- Parent ---------- */
+.parent-head { flex-wrap: wrap; }
+.parent-head .parent-back { margin-inline-start: auto; }
+.card-title { margin: 0 0 var(--space-3); font-size: 1.1rem; }
+[data-page="parent"] .wrap { padding-bottom: var(--space-7); }
+[data-page="parent"] .stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+@media (min-width: 768px) { [data-page="parent"] .stats-row { grid-template-columns: repeat(4, 1fr); } }
+[data-page="parent"] .stat-tile { min-width: 0; }
+.days-toggle { display: flex; gap: 4px; padding: 4px; margin-bottom: var(--space-4);
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: calc(var(--radius-sm) + 4px); }
+.days-toggle button { flex: 1; min-height: 44px; border: 0; background: transparent; border-radius: var(--radius-sm);
+  font-family: var(--font-body); font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+.days-toggle button.active { background: var(--amber-soft); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--amber); }
+.parent-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; border-radius: var(--radius-sm); overflow: hidden; }
+.parent-table th, .parent-table td { padding: 10px 12px; text-align: right; }
+.parent-table th { color: var(--ink-soft); font-weight: 600; font-size: 0.85rem; background: var(--surface-warm); border-bottom: 1.5px solid var(--border); }
+.parent-table tbody tr:nth-child(odd) { background: var(--surface); }
+.parent-table tbody tr:nth-child(even) { background: var(--surface-warm); }
+.feed-item { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+.feed-item:last-child { border-bottom: none; }
+.feed-time { color: var(--ink-soft); font-size: 0.8rem; }
+.reset-card { background: var(--danger-soft); border-color: #F2C2B0; }
+.reset-note { font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 var(--space-2); }
+.danger-btn { width: 100%; min-height: 48px; margin-bottom: var(--space-4);
+  background: var(--surface); color: var(--danger); border: 1.5px solid #E8B29E; box-shadow: 0 2px 0 #E8B29E; }
+.danger-btn:last-child { margin-bottom: 0; }
+.danger-btn:hover { background: #fff5f1; }
+.parent-head .parent-back { text-decoration: none; display: inline-flex; align-items: center; }
