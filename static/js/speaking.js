@@ -46,7 +46,7 @@
 
   // ---------- Chat rendering ----------
   function avatarHtml(who) {
-    const src = who === "zoe" ? "img/zoe-avatar.png" : "img/daniel-avatar.png";
+    const src = who === "zoe" ? "img/zoe-face.webp" : "img/student-face.webp";
     const fallback = who === "zoe" ? "🧑‍🏫" : "🙂";
     return `<span class="msg-avatar msg-avatar-${who}">${fallback}<img src="${src}" alt="" onerror="this.style.display='none'"></span>`;
   }
