@@ -31,7 +31,12 @@ async function openPage(browser, name, viewportKey, { seed = {}, routes = [], wa
   });
   const page = await ctx.newPage();
   const errors = [];
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('console', m => {
+    if (m.type() !== 'error') return;
+    // the failed load of a request we abort on purpose (audio, Claude) is expected noise
+    if (/\/api\/(tts|speaking\/)/.test(m.location().url || '')) return;
+    errors.push(m.text());
+  });
   page.on('pageerror', e => errors.push(String(e)));
   await page.route('**/api/track', r => r.fulfill({ status: 204, body: '' }));
   await page.route('**/api/speaking/**', r => r.abort());
