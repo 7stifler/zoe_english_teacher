@@ -63,6 +63,18 @@ const ZoeProgress = (() => {
     return parseInt(localStorage.getItem(SPEAKING_TURNS_KEY) || "0", 10);
   }
 
+  // Vocab topics the student has played in the points game (best score > 0).
+  function getVocabPlayedCount() {
+    const map = readJSON(VOCAB_BEST_KEY, {});
+    return Object.values(map).filter((v) => v > 0).length;
+  }
+
+  // Exam practice sets with a result (best > 0), from exam.js's store.
+  function getExamDoneCount() {
+    const state = readJSON("zoe-exam-v2", {});
+    return Object.values(state.sets || {}).filter((r) => r && r.best > 0).length;
+  }
+
   function getSummary() {
     const reading = getReadingProgress();
     return {
@@ -76,7 +88,7 @@ const ZoeProgress = (() => {
   // vocab best scores, speaking turn count). Used by the reset button on
   // parent.html.
   function resetAll() {
-    [POINTS_KEY, READING_KEY, VOCAB_BEST_KEY, SPEAKING_TURNS_KEY, "zoe-exam-v1", "zoe-exam-v2"].forEach((k) => {
+    [POINTS_KEY, READING_KEY, VOCAB_BEST_KEY, SPEAKING_TURNS_KEY, "zoe-exam-v1", "zoe-exam-v2", "zoe-last-activity-v1"].forEach((k) => {
       try { localStorage.removeItem(k); } catch (e) { /* ignore */ }
     });
   }
@@ -90,6 +102,8 @@ const ZoeProgress = (() => {
     getVocabBest,
     setVocabBest,
     getSpeakingTurns,
+    getVocabPlayedCount,
+    getExamDoneCount,
     getSummary,
     resetAll,
   };
