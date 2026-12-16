@@ -14,6 +14,29 @@ python server.py
 Open http://localhost:5050 in **Chrome** (the speaking module needs
 Chrome's speech recognition support).
 
+## UI tests
+
+Browser tests for every page at phone, tablet, laptop and wide-screen sizes
+(layout, overflow, navigation, contrast, keyboard access). They drive the
+installed Microsoft Edge through `playwright-core`, so no browser download is
+needed.
+
+```bash
+python server.py            # in one terminal (port 5050)
+cd tests/ui
+npm install                 # first time only
+npm test                    # all tests
+npm test vocab.test.js      # one file
+```
+
+Screenshots land in `tests/ui/shots/` (git-ignored). The tests stub
+`/api/track` and `/api/parent/report` reads where needed, so they never add
+rows to the parent report, and they never call the Claude chat endpoints or
+text-to-speech.
+
+Avatars: the source images live in `assets-src/avatars/`; rebuild the WebP
+files in `static/img/` with `python scripts/build_avatars.py`.
+
 ## Deploy to Render
 
 1. Push this folder to a GitHub repo (see commands below).
