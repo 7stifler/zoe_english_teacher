@@ -12,14 +12,17 @@ site back to the browser's male voice.
 """
 import asyncio
 import hashlib
+import hmac
 import json
 import os
 import sqlite3
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, request, send_from_directory, send_file, abort
+from flask import Flask, jsonify, request, send_from_directory, send_file, abort, session, redirect
 import anthropic
 import edge_tts
 
@@ -61,6 +64,85 @@ ZOE_VOICE = "en-US-AvaNeural"
 ZOE_RATE = "-8%"  # slightly slower, easier for a young English learner to follow
 
 app = Flask(__name__, static_folder=str(STATIC_DIR), static_url_path="")
+
+# ---------- Optional site password ----------
+# When SITE_PASSWORD is set (on Render), every page and API needs a one-time login;
+# locally it is unset and the site stays open. The login is kept in a signed cookie for 180 days.
+SITE_PASSWORD = os.environ.get("SITE_PASSWORD", "").strip()
+app.secret_key = os.environ.get("SECRET_KEY") or hashlib.sha256(
+    ("teacher-zoe:" + SITE_PASSWORD + ":" + (API_KEY or "")).encode()).hexdigest()
+app.permanent_session_lifetime = timedelta(days=180)
+OPEN_PATHS = ("/login", "/health", "/favicon.ico")
+OPEN_PREFIXES = ("/css/", "/img/")
+
+LOGIN_PAGE = """<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>כניסה - Teacher Zoe</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<style>
+  .login { max-width: 380px; margin: 10vh auto 0; text-align: center; }
+  .login img { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--amber); }
+  .login input { width: 100%; min-height: 52px; font-size: 1.1rem; padding: 0 14px; margin: 14px 0;
+    border: 1.5px solid var(--border); border-radius: 14px; font-family: var(--font-body); text-align: center; }
+  .login .btn { width: 100%; }
+  .login .err { color: var(--danger); font-weight: 600; }
+</style></head>
+<body><div class="wrap"><div class="card login">
+  <img src="/img/zoe-face.webp" alt="Teacher Zoe">
+  <h1>Teacher Zoe</h1>
+  <p>כדי להיכנס צריך סיסמה</p>
+  __ERR__
+  <form method="post" action="/login">
+    <input type="hidden" name="next" value="__NEXT__">
+    <input type="password" name="password" placeholder="סיסמה" autocomplete="current-password" autofocus required>
+    <button class="btn btn-primary" type="submit">כניסה</button>
+  </form>
+</div></div></body></html>"""
+
+
+def _safe_next(target: str) -> str:
+    target = (target or "/").strip()
+    if not target.startswith("/") or target.startswith("//") or "\\" in target:
+        return "/"
+    return target
+
+
+def _login_page(next_url: str, error: bool = False):
+    from html import escape
+    html = LOGIN_PAGE.replace("__NEXT__", escape(_safe_next(next_url), quote=True)).replace(
+        "__ERR__", '<p class="err">הסיסמה לא נכונה, נסו שוב</p>' if error else "")
+    return html
+
+
+@app.before_request
+def require_password():
+    if not SITE_PASSWORD or session.get("ok"):
+        return None
+    path = request.path
+    if path in OPEN_PATHS or path.startswith(OPEN_PREFIXES):
+        return None
+    if path.startswith("/api/"):
+        return jsonify({"error": "login required"}), 401
+    return redirect("/login?next=" + quote(request.full_path.rstrip("?"), safe="/?=&."))
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "GET":
+        return _login_page(request.args.get("next", "/"))
+    given = request.form.get("password", "")
+    nxt = request.form.get("next", "/")
+    if SITE_PASSWORD and hmac.compare_digest(given.encode(), SITE_PASSWORD.encode()):
+        session.permanent = True
+        session["ok"] = True
+        return redirect(_safe_next(nxt))
+    if not SITE_PASSWORD:
+        return redirect(_safe_next(nxt))
+    time.sleep(0.5)  # slows down guessing
+    return _login_page(nxt, error=True), 401
+
 client = anthropic.Anthropic(api_key=API_KEY) if API_KEY and "your-key-here" not in API_KEY else None
 
 ZOE_SYSTEM_PROMPT = f"""You are "Teacher Zoe", an English speaking coach for a 10-year-old Israeli girl

@@ -45,6 +45,10 @@ files in `static/img/` with `python scripts/build_avatars.py`.
 3. When prompted, paste your `ANTHROPIC_API_KEY` as an environment variable
    (Render asks for it because `render.yaml` marks it `sync: false` — it's
    never stored in the repo).
+   Also add `SITE_PASSWORD`: with it set, the site shows a login page first
+   (one login per device, kept for 180 days). Leave it empty and the site is
+   open to anyone who has the link — and every chat with Zoe is billed to your
+   API key.
 4. Deploy. Render gives you a public URL (e.g. `teacher-zoe.onrender.com`)
    reachable from any device.
 
