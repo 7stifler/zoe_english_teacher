@@ -76,7 +76,7 @@ const ZoeProgress = (() => {
   // vocab best scores, speaking turn count). Used by the reset button on
   // parent.html.
   function resetAll() {
-    [POINTS_KEY, READING_KEY, VOCAB_BEST_KEY, SPEAKING_TURNS_KEY].forEach((k) => {
+    [POINTS_KEY, READING_KEY, VOCAB_BEST_KEY, SPEAKING_TURNS_KEY, "zoe-exam-v1", "zoe-exam-v2"].forEach((k) => {
       try { localStorage.removeItem(k); } catch (e) { /* ignore */ }
     });
   }

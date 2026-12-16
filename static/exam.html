@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>הכנה למבדק - Teacher Zoe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html" id="back-link">‹ חזרה</a>
+  <header class="top-bar">
+    <span class="zoe-avatar-wrap">
+      <img class="zoe-avatar" src="img/zoe-avatar.png" alt="Teacher Zoe" width="78" height="78">
+      <span class="zoe-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+    </span>
+    <div>
+      <h1 style="font-size:1.15rem;">הכנה למבדק באנגלית</h1>
+      <p id="sub-title">לומדות כל נושא, ואז מתרגלות</p>
+    </div>
+    <span class="points-pill" id="points-pill" style="margin-inline-start:auto;">⭐ 0</span>
+  </header>
+
+  <!-- Map of the 6 parts -->
+  <div id="map-view">
+    <div class="exam-overall card" id="exam-overall"></div>
+    <div class="exam-units" id="exam-units"></div>
+    <div class="section-label">מבחנים לדוגמה - אחרי שתרגלת את כל הנושאים</div>
+    <div class="exam-mocks" id="exam-mocks"></div>
+    <div class="exam-extra">
+      <button class="btn btn-secondary" id="mistakes-btn">🔁 תרגול הטעויות שלי</button>
+    </div>
+  </div>
+
+  <!-- Lesson -->
+  <div id="lesson-view" style="display:none;"></div>
+
+  <!-- Practice -->
+  <div id="quiz-view" class="card" style="display:none;">
+    <div class="quiz-header">
+      <span id="quiz-progress"></span>
+      <span class="streak-badge" id="streak-badge">🔥 0</span>
+    </div>
+    <div class="exam-progress-bar"><i id="quiz-bar"></i></div>
+    <div id="quiz-body"></div>
+    <div class="exam-feedback" id="quiz-feedback" style="display:none;"></div>
+    <div style="text-align:center;margin-top:14px;">
+      <button class="btn btn-primary" id="check-btn" style="display:none;">בדיקה ✓</button>
+      <button class="btn btn-primary" id="next-btn" style="display:none;">הבא ›</button>
+    </div>
+  </div>
+
+  <!-- Finish -->
+  <div id="finish-view" class="card" style="display:none;text-align:center;"></div>
+</div>
+
+<script src="js/tts-en.js"></script>
+<script src="js/track.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/exam-data.js"></script>
+<script src="js/exam.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 flask
 anthropic
 python-dotenv
-edge-tts
+edge-tts>=7.4.2
 gunicorn

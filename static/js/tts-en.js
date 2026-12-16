@@ -51,6 +51,10 @@ const ZoeTTS = (() => {
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = "en-US";
+    // Zoe is a woman: prefer a female English voice if this device has one.
+    const voices = window.speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
+    const female = voices.find((v) => /female|zira|aria|jenny|ava|samantha|susan|hazel|libby|sonia|emma|michelle/i.test(v.name));
+    if (female) utter.voice = female;
     utter.rate = 0.92;
     utter.onstart = () => setSpeaking(true);
     utter.onend = () => setSpeaking(false);

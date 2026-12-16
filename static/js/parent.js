@@ -6,7 +6,7 @@
   const resetProgressBtn = document.getElementById("reset-progress-btn");
   const clearEventsBtn = document.getElementById("clear-events-btn");
 
-  const PAGE_NAMES = { index: "דשבורד", speaking: "תרגול דיבור", vocab: "אוצר מילים", reading: "מסלול קריאה" };
+  const PAGE_NAMES = { index: "דשבורד", speaking: "תרגול דיבור", vocab: "אוצר מילים", reading: "מסלול קריאה", exam: "הכנה למבדק" };
 
   let currentDays = 7;
 
@@ -28,6 +28,10 @@
         return `סיימה טקסט קריאה "${m.passage}" — ${m.correct}/${m.total} נכון, ${"⭐".repeat(m.stars || 0)} (+${m.points} נק')`;
       case "vocab_game_complete":
         return `שיחקה משחק אוצר מילים "${m.category}" — ${m.correct}/${m.total} נכון (+${m.points} נק')`;
+      case "exam_lesson_open":
+        return `פתחה שיעור למבדק: "${m.unit}"`;
+      case "exam_practice_complete":
+        return `תרגול למבדק "${m.unit}": ${m.correct}/${m.total} נכון (+${m.points} נק')`;
       case "speaking_turn":
         return `דיברה עם Zoe (נושא: ${m.category || "-"})`;
       default:

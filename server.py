@@ -5,6 +5,10 @@ so the Anthropic API key never reaches the browser. Also generates warm,
 natural female English narration server-side via edge-tts (the browser's
 built-in voices on this machine default to a male voice, which doesn't fit
 Teacher Zoe's character).
+
+Keep edge-tts up to date (requirements.txt pins >=7.4.2): Microsoft rotates the
+service's handshake, and an old edge-tts gets HTTP 403, which silently drops the
+site back to the browser's male voice.
 """
 import asyncio
 import hashlib
